@@ -2,8 +2,8 @@
 
 # --------------------------------------------------------------------------- #
 #                                                                             #
-# Launches scripts to set up and waveprnc, creating binary foricing files for #
-# WW3.  As setup now this should be run after completion of processes launched#
+# Launches scripts to createbinary foricing files for ww3                     #
+# As setup now this should be run after completion of processes launched      #
 # by prepare_forcing.sh.                                                      #
 # For example, run:                                                           #
 #                                                                             #
