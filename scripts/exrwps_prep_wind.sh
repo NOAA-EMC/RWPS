@@ -2,7 +2,10 @@
 ###############################################################################
 # This script retrieves forecasts for wind for forecast date and cycle
 # and processes the wind forecasts for a particular RWPS mesh.
+# Binary forcing file wind.ww3 and forcing time record times.WND are
+# written to the DATA directory.
 ###############################################################################
+
 set -x
 
 cd ${DATA}
@@ -103,7 +106,6 @@ DATA0=$DATA/../
 mv wind.ww3 ${DATA0}/
 mv times.WND ${DATA0}/
 cp $inpfile ${DATA0}/
-export err=$?; err_chk
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"

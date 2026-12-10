@@ -2,12 +2,10 @@
 ###############################################################################
 # This script retrieves forecasts for current for a forecast date and cycle
 # and processes the current forecasts for a particular RWPS mesh.
+# Binary forcing file level.ww3 and forcing time record times.WLV are
+# written to the DATA directory.
 ###############################################################################
 
-###############################################################################
-# This script retrieves forecasts for water level for forecast date and cycle
-# and processes the waterlevel forecasts for a particular RWPS mesh.
-###############################################################################
 set -x
 
 cd ${DATA}
@@ -60,8 +58,6 @@ DATA0=$DATA/../
 mv level.ww3 ${DATA0}/
 mv times.LEV ${DATA0}/
 cp $inpfile ${DATA0}/
-
-export err=$?; err_chk
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"

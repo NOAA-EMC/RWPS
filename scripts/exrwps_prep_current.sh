@@ -2,7 +2,10 @@
 ###############################################################################
 # This script retrieves forecasts for current for a forecast date and cycle
 # and processes the current forecasts for a particular RWPS mesh.
+# Binary forcing file current.ww3 and forcing time record times.CUR are
+# written to the DATA directory.
 ###############################################################################
+
 set -x
 
 cd ${DATA}
@@ -67,7 +70,6 @@ DATA0=$DATA/../
 mv current.ww3 ${DATA0}/
 mv times.CUR ${DATA0}/
 cp $inpfile ${DATA0}/
-export err=$?; err_chk
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"

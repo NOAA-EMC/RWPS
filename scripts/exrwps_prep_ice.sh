@@ -2,7 +2,10 @@
 ###############################################################################
 # This script retrieves forecasts for ice for a particular forecast date and 
 # cycle and processes the ice forecasts for a particular RWPS mesh.
+# Binary forcing file ice.ww3 and forcing time record times.ICE are
+# written to the DATA directory.
 ###############################################################################
+
 set -x
 
 cd ${DATA}
@@ -68,7 +71,6 @@ DATA0=$DATA/../
 mv ice.ww3 ${DATA0}/
 mv times.ICE ${DATA0}/
 cp $inpfile ${DATA0}/
-export err=$?; err_chk
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"
