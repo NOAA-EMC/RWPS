@@ -2,7 +2,7 @@
 ###############################################################################
 # This script retrieves forecasts for current for a forecast date and cycle
 # and processes the current forecasts for a particular RWPS mesh.
-# Binary forcing file level.ww3 and forcing time record times.WLV are
+# Binary forcing file level.ww3 and forcing time record times.LEV are
 # written to the DATA directory.
 ###############################################################################
 
