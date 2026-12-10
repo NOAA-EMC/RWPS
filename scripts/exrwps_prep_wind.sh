@@ -69,5 +69,45 @@ mkdir -p ${COMOUT}
 cp ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.wind.nc ${DATA}/${NET}.t${cyc}z.${meshID}.wind.nc
 cp ${DATA}/${NET}.t${cyc}z.${meshID}.wind.nc ${COMOUT}/
 
+
+###############################################################################
+# make .inp file for field
+
+RWPSparm=${HOMErwps}/parm
+RWPSexec=${HOMErwps}/exec
+
+# path relative to run directory, $DATA
+COMOUTrel=".."
+
+inpfile=${DATA}/ww3_prnc_wind.inp
+
+cp ${RWPSparm}/ww3_prnc_wind.inp.tmpl ${inpfile}
+
+sed -i "s|NET|${NET}|g" ${inpfile}
+sed -i "s|CYC|${cyc}|g" ${inpfile}
+sed -i "s|MESHID|${meshID}|g" ${inpfile}
+sed -i "s|COMOUT|${COMOUTrel}|g" ${inpfile}
+
+cp $inpfile ${COMOUT}/
+
+###############################################################################
+# run ww3_prnc tp create field.ww3 and times.FLD files
+ln -s ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 ${DATA}/mod_def.ww3
+
+cp $inpfile ${DATA}/ww3_prnc.inp
+${RWPSexec}/waveprnc
+export err=$?; err_chk
+
+# define DATA0 as the run directory
+DATA0=$DATA/../
+mv wind.ww3 ${DATA0}/
+mv times.WND ${DATA0}/
+cp $inpfile ${DATA0}/
+export err=$?; err_chk
+
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"
+
+
+
+
