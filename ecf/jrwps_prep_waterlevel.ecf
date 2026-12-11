@@ -9,35 +9,18 @@
 ############################################################
 # Load modules
 ############################################################
-source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
-
-#modules for preprocessing routines
-module load PrgEnv-intel/${PrgEnv_intel_ver}
-module load craype/${craype_ver}
-module load intel/${intel_ver}
-module load cray-mpich/${cray_mpich_ver}
-module load hdf5-C/${hdf5_C_ver}
-module load netcdf-C/${netcdf_C_ver}
-module load esmf-C/${esmf_C_ver}
-module load ve/hafs/${ve_hafs_ver}
-
-#modules for wgrib2
-module load intel-oneapi/${intel_oneapi_ver}
-module load wgrib2/${wgrib2_ver}
-
-module load prod_util/${prod_util_ver}
-
-
-source "${HOMErwps}/ush/module-setup.sh"
-source "${HOMErwps}/versions/build.ver"
 
 module use ${HOMErwps}/modulefiles
 module load build_ww3.${MACHINE_ID}
 
 module load libjpeg/${libjpeg_ver}
 
+module load intel-oneapi/${intel_oneapi_ver}
+module load wgrib2/${wgrib2_ver}
 
-module list 
+module load prod_util/${prod_util_ver}
+
+module list
 
 ############################################################
 # run j-job

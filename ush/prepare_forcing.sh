@@ -10,7 +10,7 @@
 #                                                                             #  
 # to generate forcing for mesh rwps.oc_500m_10km.msh                          #
 #                                                                             #
-# Last Changed : 09-04-2026                                        Sep 2026   #
+# Last Changed : 12-04-2026                                        Dec 2026   #
 # --------------------------------------------------------------------------- #
 
 
@@ -21,6 +21,10 @@ set -x
 # Use LOUD variable to turn on/off trace.  Defaults to YES (on).
 export LOUD=${LOUD:-YES}; [[ $LOUD = yes ]] && export LOUD=YES
 [[ "$LOUD" != YES ]] && set +x
+
+# directory containt archived mod_def.ww3 file for each mesh
+# TODO: copy mod_def.ww3 files to RWPS/fix directory for each mesh
+export mod_def_dir=/lfs/h2/emc/couple/noscrub/keston.smith/rwps_mod_def/
 
 export PDY=${1}
 export cyc=${2}
@@ -36,7 +40,12 @@ export HOMErwps
 export RWPSush=${HOMErwps}/ush
 
 source ${HOMErwps}/ush/detect_machine.sh
-source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
+#source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
+source ${HOMErwps}/versions/build.${MACHINE_ID}.ver
+source ${HOMErwps}/ush/module-setup.sh
+
+module use ${HOMErwps}/modulefiles
+module load build_ww3.${MACHINE_ID}
 
 ##################################
 export mesh="${HOMErwps}/fix/${meshID}/rwps.${meshID}.msh"
@@ -70,8 +79,6 @@ qsub -V -o ${OUTPUT}/prep_current.${PDY}.${cyc}.${meshID}.out ${HOMErwps}/ecf/jr
 qsub -V -o ${OUTPUT}/prep_ice.${PDY}.${cyc}.${meshID}.out ${HOMErwps}/ecf/jrwps_prep_ice.ecf
 qsub -V -o ${OUTPUT}/prep_waterlevel.${PDY}.${cyc}.${meshID}.out ${HOMErwps}/ecf/jrwps_prep_waterlevel.ecf
 qsub -V -o ${OUTPUT}/prep_wind.${PDY}.${cyc}.${meshID}.out ${HOMErwps}/ecf/jrwps_prep_wind.ecf
-
-#${RWPSush}/rwps_make_prnc_inp.sh
 
 set +x
 echo ' '
