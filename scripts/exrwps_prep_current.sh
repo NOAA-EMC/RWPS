@@ -34,7 +34,7 @@ export err=$?; err_chk
 
 #move forcing files from $DATA to $COMOUT and rename 
 mkdir -p ${COMOUT}
-cp ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.current.nc ${DATA}/${NET}.t${cyc}z.${meshID}.current.nc
+mv ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.current.nc ${DATA}/${NET}.t${cyc}z.${meshID}.current.nc
 cp ${DATA}/${NET}.t${cyc}z.${meshID}.current.nc ${COMOUT}/
 
 ###############################################################################
@@ -44,7 +44,7 @@ RWPSparm=${HOMErwps}/parm
 RWPSexec=${HOMErwps}/exec
 
 # path relative to run directory, $DATA
-COMOUTrel=".."
+RELATIVEPATH=".."
 
 inpfile=${DATA}/ww3_prnc_current.inp
 
@@ -53,7 +53,7 @@ cp ${RWPSparm}/ww3_prnc_current.inp.tmpl ${inpfile}
 sed -i "s|NET|${NET}|g" ${inpfile}
 sed -i "s|CYC|${cyc}|g" ${inpfile}
 sed -i "s|MESHID|${meshID}|g" ${inpfile}
-sed -i "s|COMOUT|${COMOUTrel}|g" ${inpfile}
+sed -i "s|COMOUT|${RELATIVEPATH}|g" ${inpfile}
 
 cp $inpfile ${COMOUT}/
 
