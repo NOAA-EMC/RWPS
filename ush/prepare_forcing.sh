@@ -10,7 +10,7 @@
 #                                                                             #  
 # to generate forcing for mesh rwps.oc_500m_10km.msh                          #
 #                                                                             #
-# Last Changed : 09-04-2026                                        Sep 2026   #
+# Last Changed : 12-04-2026                                        Dec 2026   #
 # --------------------------------------------------------------------------- #
 
 
@@ -22,18 +22,30 @@ set -x
 export LOUD=${LOUD:-YES}; [[ $LOUD = yes ]] && export LOUD=YES
 [[ "$LOUD" != YES ]] && set +x
 
+# directory containt archived mod_def.ww3 file for each mesh
+# TODO: copy mod_def.ww3 files to RWPS/fix directory for each mesh
+export mod_def_dir=/lfs/h2/emc/couple/noscrub/keston.smith/rwps_mod_def/
+
 export PDY=${1}
 export cyc=${2}
 export meshID=${3}
 
+export NET="rwps"
 export KEEPDATA="YES"
 
 # presently defined here for ecf job submit
 readonly HOMErwps=$(cd "$(dirname "$(readlink -f -n "${BASH_SOURCE[0]}")")" && git rev-parse --show-toplevel)
 export HOMErwps
 
+export RWPSush=${HOMErwps}/ush
+
 source ${HOMErwps}/ush/detect_machine.sh
 source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
+#source ${HOMErwps}/versions/build.${MACHINE_ID}.ver
+source ${HOMErwps}/ush/module-setup.sh
+
+module use ${HOMErwps}/modulefiles
+module load build_ww3.${MACHINE_ID}
 
 ##################################
 export mesh="${HOMErwps}/fix/${meshID}/rwps.${meshID}.msh"
