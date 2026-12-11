@@ -40,8 +40,8 @@ export HOMErwps
 export RWPSush=${HOMErwps}/ush
 
 source ${HOMErwps}/ush/detect_machine.sh
-#source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
-source ${HOMErwps}/versions/build.${MACHINE_ID}.ver
+source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
+#source ${HOMErwps}/versions/build.${MACHINE_ID}.ver
 source ${HOMErwps}/ush/module-setup.sh
 
 module use ${HOMErwps}/modulefiles
