@@ -69,9 +69,7 @@ export err=$?; err_chk
 
 #move forcing files from $DATA to $COMOUT and rename 
 mkdir -p ${COMOUT}
-mv ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.wind.nc ${DATA}/${NET}.t${cyc}z.${meshID}.wind.nc
-cp ${DATA}/${NET}.t${cyc}z.${meshID}.wind.nc ${COMOUT}/
-
+cp ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.wind.nc ${COMOUT}/${NET}.t${cyc}z.${meshID}.wind.nc
 
 ###############################################################################
 # make .inp file for field

@@ -34,8 +34,7 @@ export err=$?; err_chk
 
 #move forcing files from $DATA to $COMOUT and rename 
 mkdir -p ${COMOUT}
-mv ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.current.nc ${DATA}/${NET}.t${cyc}z.${meshID}.current.nc
-cp ${DATA}/${NET}.t${cyc}z.${meshID}.current.nc ${COMOUT}/
+cp ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.current.nc ${COMOUT}/${NET}.t${cyc}z.${meshID}.current.nc
 
 ###############################################################################
 # make .inp file for field
