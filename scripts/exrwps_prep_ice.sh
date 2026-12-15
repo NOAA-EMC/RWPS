@@ -59,8 +59,8 @@ cp $inpfile ${DATA}/ww3_prnc.inp
 ${EXECrwps}/waveprnc
 export err=$?; err_chk
 
-mv ice.ww3 ${COMOUT}/
-mv times.ICE ${COMOUT}/
+cp ice.ww3 ${COMOUT}/
+cp times.ICE ${COMOUT}/
 cp $inpfile ${COMOUT}/
 
 msg="JOB $job HAS COMPLETED NORMALLY."

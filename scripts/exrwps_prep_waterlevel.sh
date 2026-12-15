@@ -46,8 +46,8 @@ cp $inpfile ${DATA}/ww3_prnc.inp
 ${EXECrwps}/waveprnc
 export err=$?; err_chk
 
-mv level.ww3 ${COMOUT}/
-mv times.LEV ${COMOUT}/
+cp level.ww3 ${COMOUT}/
+cp times.LEV ${COMOUT}/
 cp $inpfile ${COMOUT}/
 
 msg="JOB $job HAS COMPLETED NORMALLY."
