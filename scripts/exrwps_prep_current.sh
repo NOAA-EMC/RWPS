@@ -44,7 +44,7 @@ RWPSparm=${HOMErwps}/parm
 RWPSexec=${HOMErwps}/exec
 
 # path relative to run directory, $DATA
-RELATIVEPATH=".."
+RELATIVEPATH="."
 
 inpfile=${DATA}/ww3_prnc_current.inp
 

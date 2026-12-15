@@ -41,11 +41,9 @@ export RWPSush=${HOMErwps}/ush
 
 source ${HOMErwps}/ush/detect_machine.sh
 source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
-#source ${HOMErwps}/versions/build.${MACHINE_ID}.ver
 source ${HOMErwps}/ush/module-setup.sh
 
-module use ${HOMErwps}/modulefiles
-module load build_ww3.${MACHINE_ID}
+export MACHINE_ID
 
 ##################################
 export mesh="${HOMErwps}/fix/${meshID}/rwps.${meshID}.msh"
@@ -68,9 +66,9 @@ OUTPUT=${COMOUT}/logs
 export DATAROOT=${OPSROOT}/tmp
 
 # TODO: $jobid is not set if this is run directly
-export DATA=${DATAROOT}/${jobid}
+##export DATA=${DATAROOT}/${jobid}
 
-mkdir -p ${DATA}
+##mkdir -p ${DATA}
 mkdir -p ${COMOUT}
 mkdir -p ${OUTPUT}
 

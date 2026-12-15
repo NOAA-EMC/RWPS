@@ -80,7 +80,7 @@ RWPSparm=${HOMErwps}/parm
 RWPSexec=${HOMErwps}/exec
 
 # path relative to run directory, $DATA
-RELATIVEPATH=".."
+RELATIVEPATH="."
 
 inpfile=${DATA}/ww3_prnc_wind.inp
 
@@ -103,9 +103,9 @@ export err=$?; err_chk
 
 # define DATA0 as the run directory
 DATA0=$DATA/../
-mv wind.ww3 ${DATA0}/
-mv times.WND ${DATA0}/
-cp $inpfile ${DATA0}/
+mv wind.ww3 ${DATAROOT}/
+mv times.WND ${DATAROOT}/
+cp $inpfile ${DATAROOT}/
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"
