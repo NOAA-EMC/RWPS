@@ -40,34 +40,28 @@ cp ${DATA}/${NET}.t${cyc}z.${meshID}.current.nc ${COMOUT}/
 ###############################################################################
 # make .inp file for field
 
-RWPSparm=${HOMErwps}/parm
-RWPSexec=${HOMErwps}/exec
-
-# path relative to run directory, $DATA
-RELATIVEPATH="."
 
 inpfile=${DATA}/ww3_prnc_current.inp
 
-cp ${RWPSparm}/ww3_prnc_current.inp.tmpl ${inpfile}
+cp ${PARMrwps}/ww3_prnc_current.inp.tmpl ${inpfile}
 
 sed -i "s|NET|${NET}|g" ${inpfile}
 sed -i "s|CYC|${cyc}|g" ${inpfile}
 sed -i "s|MESHID|${meshID}|g" ${inpfile}
-sed -i "s|COMOUT|${RELATIVEPATH}|g" ${inpfile}
 
 cp $inpfile ${COMOUT}/
 
 ###############################################################################
 # run ww3_prnc tp create field.ww3 and times.FLD files
-ln -s ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 ${DATA}/mod_def.ww3
+cp ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 ${DATA}/mod_def.ww3
 
 cp $inpfile ${DATA}/ww3_prnc.inp
-${RWPSexec}/waveprnc
+${EXECrwps}/waveprnc
 export err=$?; err_chk
 
-mv current.ww3 ${DATAROOT}/
-mv times.CUR ${DATAROOT}/
-cp $inpfile ${DATAROOT}/
+mv current.ww3 ${COMOUT}/
+mv times.CUR ${COMOUT}/
+cp $inpfile ${COMOUT}/
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"

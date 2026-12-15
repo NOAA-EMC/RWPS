@@ -25,20 +25,13 @@ cp ${DATA}/${NET}.t${cyc}z.${meshID}.level.nc ${COMOUT}/
 ###############################################################################
 # make .inp file for field
 
-RWPSparm=${HOMErwps}/parm
-RWPSexec=${HOMErwps}/exec
-
-# path relative to run directory, $DATA
-RELATIVEPATH="."
-
 inpfile=${DATA}/ww3_prnc_level.inp
 
-cp ${RWPSparm}/ww3_prnc_level.inp.tmpl ${inpfile}
+cp ${PARMrwps}/ww3_prnc_level.inp.tmpl ${inpfile}
 
 sed -i "s|NET|${NET}|g" ${inpfile}
 sed -i "s|CYC|${cyc}|g" ${inpfile}
 sed -i "s|MESHID|${meshID}|g" ${inpfile}
-sed -i "s|COMOUT|${RELATIVEPATH}|g" ${inpfile}
 
 cat   ${inpfile}
 export err=$?; err_chk
@@ -47,15 +40,15 @@ cp $inpfile ${COMOUT}/
 
 ###############################################################################
 # run ww3_prnc tp create 
-ln -s ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 ${DATA}/mod_def.ww3
+cp ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 ${DATA}/mod_def.ww3
 
 cp $inpfile ${DATA}/ww3_prnc.inp
-${RWPSexec}/waveprnc
+${EXECrwps}/waveprnc
 export err=$?; err_chk
 
-mv level.ww3 ${DATAROOT}/
-mv times.LEV ${DATAROOT}/
-cp $inpfile ${DATAROOT}/
+mv level.ww3 ${COMOUT}/
+mv times.LEV ${COMOUT}/
+cp $inpfile ${COMOUT}/
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"
