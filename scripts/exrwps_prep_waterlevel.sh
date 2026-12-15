@@ -40,6 +40,7 @@ cp $inpfile ${COMOUT}/
 
 ###############################################################################
 # run ww3_prnc tp create 
+# TODO: copy mod_def.ww3 files to RWPS/fix directory for each mesh
 cp ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 ${DATA}/mod_def.ww3
 
 cp $inpfile ${DATA}/ww3_prnc.inp
