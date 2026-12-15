@@ -76,7 +76,7 @@ cp ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.wind.nc ${COMOUT}/${NET}.t${cyc}z.${me
 
 inpfile=${DATA}/ww3_prnc_wind.inp
 
-cp ${PARMrwps}/ww3_prnc_current.inp.tmpl ${inpfile}
+cp ${PARMrwps}/ww3_prnc_wind.inp.tmpl ${inpfile}
 
 sed -i "s|NET|${NET}|g" ${inpfile}
 sed -i "s|CYC|${cyc}|g" ${inpfile}
