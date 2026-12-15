@@ -65,10 +65,6 @@ OUTPUT=${COMOUT}/logs
 
 export DATAROOT=${OPSROOT}/tmp
 
-# TODO: $jobid is not set if this is run directly
-##export DATA=${DATAROOT}/${jobid}
-
-##mkdir -p ${DATA}
 mkdir -p ${COMOUT}
 mkdir -p ${OUTPUT}
 

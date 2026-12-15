@@ -65,11 +65,9 @@ cp $inpfile ${DATA}/ww3_prnc.inp
 ${RWPSexec}/waveprnc
 export err=$?; err_chk
 
-# define DATA0 as the run directory
-DATA0=$DATA/../
-mv current.ww3 ${DATA0}/
-mv times.CUR ${DATA0}/
-cp $inpfile ${DATA0}/
+mv current.ww3 ${DATAROOT}/
+mv times.CUR ${DATAROOT}/
+cp $inpfile ${DATAROOT}/
 
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"

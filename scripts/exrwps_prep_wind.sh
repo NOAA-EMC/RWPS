@@ -101,8 +101,6 @@ cp $inpfile ${DATA}/ww3_prnc.inp
 ${RWPSexec}/waveprnc
 export err=$?; err_chk
 
-# define DATA0 as the run directory
-DATA0=$DATA/../
 mv wind.ww3 ${DATAROOT}/
 mv times.WND ${DATAROOT}/
 cp $inpfile ${DATAROOT}/
