@@ -47,6 +47,7 @@ cp ${PARMrwps}/ww3_prnc_ice.inp.tmpl ${inpfile}
 sed -i "s|NET|${NET}|g" ${inpfile}
 sed -i "s|CYC|${cyc}|g" ${inpfile}
 sed -i "s|MESHID|${meshID}|g" ${inpfile}
+sed -i "s|PDY|${PDY}|g" ${inpfile}
 
 cp $inpfile ${COMOUT}/
 
