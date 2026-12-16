@@ -54,7 +54,6 @@ OUTPUT=${COMOUT}/logs
 cp $mesh $COMOUT/
 
 cp $PARMrwps/switch_PDLIB $COMOUT/
-cp $PARMrwps/jobcard_ww3 $COMOUT/
 cp ${PARMrwps}/ww3_grid.inp.tmpl  ${PARMrwps}/ww3_grid.inp
 cp ${PARMrwps}/ww3_grib.inp.tmpl  ${PARMrwps}/ww3_grib.inp
 cp ${PARMrwps}/ww3_shel.inp.tmpl  ${PARMrwps}/ww3_shel.inp
@@ -105,7 +104,7 @@ else
 fi
 
 cp $mesh $COMOUT/rwps.msh
-cp ${PARMrwps}/jobcard_ww3 $COMOUT/
+cp ${PARMrwps}/jobcard_ww3.tmpl $COMOUT/jobcard_ww3
 
 sed -i "s|NNODES|$Nnodes|g" $COMOUT/jobcard_ww3
 sed -i "s|NPROCS|$Nprocs|g" $COMOUT/jobcard_ww3
