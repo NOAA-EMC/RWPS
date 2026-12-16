@@ -31,6 +31,9 @@ export PARMrwps=${HOMErwps}/parm
 
 source ${HOMErwps}/ush/detect_machine.sh
 source ${HOMErwps}/versions/run.${MACHINE_ID}.ver
+source ${HOMErwps}/ush/module-setup.sh
+
+export MACHINE_ID
 
 ##################################
 export mesh="${HOMErwps}/fix/${meshID}/rwps.${meshID}.msh"

@@ -38,7 +38,6 @@ meshname="${mesh##*/}"
 export meshname="${meshname: 0: -4}"
 ##################################
 
-
 # TODO: OPSROOT=/lfs/$FS/ops/$envir
 export OPSROOT=/lfs/h2/emc/ptmp/${USER}/rwps/${rwps_ver}/JRWPS_PREP
 
@@ -54,12 +53,12 @@ OUTPUT=${COMOUT}/logs
 cp $mesh $COMOUT/
 
 cp $PARMrwps/switch_PDLIB $COMOUT/
-cp ${PARMrwps}/ww3_grid.inp.tmpl  ${PARMrwps}/ww3_grid.inp
-cp ${PARMrwps}/ww3_grib.inp.tmpl  ${PARMrwps}/ww3_grib.inp
-cp ${PARMrwps}/ww3_shel.inp.tmpl  ${PARMrwps}/ww3_shel.inp
-cp ${PARMrwps}/ww3_ounf.inp.tmpl  ${PARMrwps}/ww3_ounf.inp
-cp ${PARMrwps}/ww3_outp.inp.tmpl  ${PARMrwps}/ww3_outp.inp
-cp ${PARMrwps}/ww3_ounp.inp.tmpl  ${PARMrwps}/ww3_ounp.inp
+cp ${PARMrwps}/ww3_grid.inp.tmpl  ${COMOUT}/ww3_grid.inp
+cp ${PARMrwps}/ww3_grib.inp.tmpl  ${COMOUT}/ww3_grib.inp
+cp ${PARMrwps}/ww3_shel.inp.tmpl  ${COMOUT}/ww3_shel.inp
+cp ${PARMrwps}/ww3_ounf.inp.tmpl  ${COMOUT}/ww3_ounf.inp
+cp ${PARMrwps}/ww3_outp.inp.tmpl  ${COMOUT}/ww3_outp.inp
+cp ${PARMrwps}/ww3_ounp.inp.tmpl  ${COMOUT}/ww3_ounp.inp
 
 #cp $HOMErwps/rwps_input/*.inp $COMOUT
 
@@ -111,6 +110,7 @@ sed -i "s|NPROCS|$Nprocs|g" $COMOUT/jobcard_ww3
 
 
 mod_def_dir=/lfs/h2/emc/couple/noscrub/keston.smith/rwps_mod_def/
+
 #rwps.oc_500m_10km.mod_def.ww3
 cp ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 $COMOUT/mod_def.ww3
 
