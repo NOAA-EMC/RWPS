@@ -14,8 +14,8 @@ LAT_MIN, LAT_MAX = None, None  # e.g., 18.0, 46.0
 
 USE_RWPS_COORD=True
 with open("ndbc_points.inp", "w") as f:
-    f.write("$ Type 2 : Point output (NDBC Stations)\n")
-    f.write("  20260101 000000   3600  20260105 000000\n")
+#    f.write("$ Type 2 : Point output (NDBC Stations)\n")
+#    f.write("  20260101 000000   3600  20260105 000000\n")
     count = 0
     for stn in root.findall("station"):
         stn_id = stn.get("id").upper()
@@ -24,11 +24,13 @@ with open("ndbc_points.inp", "w") as f:
         if USE_RWPS_COORD:
             if lon >90.:
                 lon=lon-360.
-#j=np.where(lon>90.)
-#            lon[j]=lon[j]-360.
 
         # Filter to stations reporting meteorological/wave data (met='y')
         if stn.get("met") != "y":
+            continue
+        if stn.get("type") == "fixed":
+            continue
+        if stn.get("type") == "oilrig":
             continue
 
         # Apply optional bounding box filter
@@ -43,6 +45,6 @@ with open("ndbc_points.inp", "w") as f:
         f.write(f"  {lon:9.4f}  {lat:8.4f}  '{stn_id}'\n")
         count += 1
 
-    f.write("     0.0000    0.0000  'STOPSTRING'\n")
+#    f.write("     0.0000    0.0000  'STOPSTRING'\n")
 
 print(f"Wrote {count} NDBC stations to ndbc_points.inp")
