@@ -1,24 +1,11 @@
 #!/bin/sh
 ###############################################################################
-# This script retrieves forecasts for current for a forecast date and cycle
-# and processes the current forecasts for a particular RWPS mesh.
-# Binary forcing file level.ww3 and forcing time record times.LEV are
-# written to the DATA directory.
+# This script runs ww3 forecasts
 ###############################################################################
 
 set -x
 
 cd ${COMOUT}
-
-# retrieve global STOFS water level forecast as netcdf file
-${USHrwps}/preprocess/stofs/get_stofs.sh ${PDY} ${cyc} waterlevel 
-export err=$?; err_chk
-
-${HOMErwps}/ush/preprocess/process_waterlevel.sh
-export err=$?; err_chk
-
-#move forcing files from $DATA to $COMOUT and rename 
-mkdir -p ${COMOUT}
 
 N=7
 PDYstop=$(finddate.sh $PDY d+$N) 
@@ -41,21 +28,6 @@ sed -i "s|STARTDATE|$PDY|g" $COMOUT/ww3_*.inp
 sed -i "s|STOPDATE|$PDYstop|g" $COMOUT/ww3_*.inp
 sed -i "s|STARTTIME|000000|g" $COMOUT/ww3_*.inp
 sed -i "s|STOPTIME|000000|g" $COMOUT/ww3_*.inp
-
-dt=900.
-Nnodes=2
-Nprocs=256
-if [[ "$meshID" == "oc_1500m_30km" ]]; then
-    dt=900.
-    Nnodes=10
-    Nprocs=1280
-fi
-if [[ "$meshID" == "oc_500m_10km" ]]; then
-    dt=450.
-    Nnodes=20
-    Nprocs=2560
-fi
-
 sed -i "s|DELTAT|$dt|g" $COMOUT/ww3_*.inp
 
 
@@ -79,8 +51,6 @@ export err=$?; err_chk
 
 ###############################################################################
 # run ww3 grid, shel, and post processing
-cd $COMOUT
-
 ###############################################################################
 # run ww3_grid 
 $HOMErwps/exec/wavegrid

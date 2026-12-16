@@ -6,10 +6,7 @@ set -xa
 
 export PS4='$SECONDS + '
  
-# PATH for working directory
-export DATA=${DATA:-${DATAROOT:?}/$jobid}
-mkdir -p ${DATA}
-cd ${DATA} #needed before setting PDY
+cd $COMOUT
 
 # Set cycle parameters
 export cycle=${cycle:-t${cyc}z}
@@ -63,10 +60,6 @@ export err=$?; err_chk
 
 if [ -e "$pgmout" ]; then
   cat $pgmout
-fi
- 
-if [ "$KEEPDATA" != YES ]; then
-  rm -rf ${DATA}
 fi
 
 date

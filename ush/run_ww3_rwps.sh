@@ -50,21 +50,21 @@ export COMOUT=${COMROOT}/rwps/$rwps_ver_minor/rwps.$PDY/$cyc/prep
 # directory to troute qsub output
 OUTPUT=${COMOUT}/logs
 
-dt=900.
-Nnodes=2
-Nprocs=256
+export dt=900.
+export Nnodes=2
+export Nprocs=256
 if [[ "$meshID" == "oc_1500m_30km" ]]; then
-    dt=900.
-    Nnodes=10
-    Nprocs=1280
+    export dt=900.
+    export Nnodes=10
+    export Nprocs=1280
 fi
 if [[ "$meshID" == "oc_500m_10km" ]]; then
-    dt=450.
-    Nnodes=20
-    Nprocs=2560
+    export dt=450.
+    export Nnodes=20
+    export Nprocs=2560
 fi
 
-qsub -V -l select=${NNODES}:ncpus=128:mpiprocs=128:ompthreads=1:mem=500GB -o $COMOUT/rwps.ww3.${PDY}.${cyc}.${meshID}.out -W block=true $HOMErwps/ecf/jrwps_run_ww3.ecf
+qsub -V -l select=${Nnodes}:ncpus=128:mpiprocs=128:ompthreads=1:mem=500GB -o $COMOUT/rwps.ww3.${PDY}.${cyc}.${meshID}.out -W block=true $HOMErwps/ecf/jrwps_run_ww3.ecf
 
 archive_dirname=$RWPSarchive/rwps.$meshID.$PDY.t${cyc}z
 if [ -d "$archive_dirname" ]; then
