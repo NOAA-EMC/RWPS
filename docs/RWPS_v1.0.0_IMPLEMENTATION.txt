@@ -1,4 +1,24 @@
 IMPLEMENTATION INSTRUCTIONS ON WCOSS2
+
+=======================================================================
+
+Quick Start:
+
+To test current implementation on wcoss2 for current day and forcing 
+from forecast cycle 00 with lower rwps mesh rwps.oc_1500m_30km.msh 
+
+git clone (this archive)
+cd RWPS/ush
+./compile_link_and_run.sh
+
+This should produce a 7 day forecast based on forcing from the current 
+days forecast cycle 00.  Output of ww3 should be in directory:
+/lfs/h2/emc/ptmp/keston.smith/rwps/v1.0.0/JRWPS_PREP/com/rwps/v1.0/rwps.(current PDY date)/00/prep
+
+=======================================================================
+
+Standard test for recent forecast cycle:
+
 Go to your /lfs/h2/emc/couple/noscrub/$USER directory
  >> mkdir rwps
  >> cd rwps
@@ -9,7 +29,8 @@ Go to your /lfs/h2/emc/couple/noscrub/$USER directory
  >> cd sorc
  >> ./build_all.sh >& rwps.compile.log
  >> ./link_workflow.sh 
- An exec/ folder should be created in the main directory after this step
+
+An exec/ folder should be created in the main directory after this step
 
 UNTILL INTEGRATED INTO rwps.cron OR EQUIVALENT
 To retrieve forcing for a particular data and cycle and setup forcing for an rwps mesh:
@@ -17,13 +38,20 @@ To retrieve forcing for a particular data and cycle and setup forcing for an rwp
  >>  ./prepare_forcing.sh $PDY $cyc $meshID
 e.g.
  >>  ./prepare_forcing.sh 20261123 00 oc_1500m_30km
-when proceesses launched by prepare_forcing.sh are finished,  
+When proceesses launched by prepare_forcing.sh are finished,  
 ww3 binary forcing files for current, ice, waterlevel and wind:
 current.ww3, ice.ww3, level.ww3 and wind.ww3 should be in directory
-
-DATA=/lfs/h2/emc/ptmp/${USER}/rwps/v1.0.0/JRWPS_PREP/tmp
-
+/lfs/h2/emc/ptmp/${USER}/rwps/v1.0.0/JRWPS_PREP/com/rwps/v1.0/rwps.20261123/00/prep
 as well as times.CUR, times.ICE, times.WLV, and times.WND.
+
+After preprocessing WAVEWATCH III (WW3) can be run for this forcing:
+ >> ./run_ww3_rwps.sh 20261123 00 oc_1500m_30km
+
+which should compleate with netcdf WW3 output in directory:
+/lfs/h2/emc/ptmp/${USER}/rwps/v1.0.0/JRWPS_PREP/com/rwps/v1.0/rwps.20261123/00/prep
+
+=======================================================================
+archived run test :
 
 #TODO: We shouldn't be copying anything to fix folder, so need to figure out what this is about
   ***VERY IMPORTANT*** DELETE any wave_rwps*.moddef.* files in the fix directory,
