@@ -2,7 +2,10 @@
 ###############################################################################
 # This script retrieves forecasts for wind for forecast date and cycle
 # and processes the wind forecasts for a particular RWPS mesh.
+# Binary forcing file wind.ww3 and forcing time record times.WND are
+# written to the DATA directory.
 ###############################################################################
+
 set -x
 
 cd ${DATA}
@@ -68,5 +71,36 @@ export err=$?; err_chk
 mkdir -p ${COMOUT}
 cp ${DATA}/${NET}.${meshID}.${PDY}.${cyc}.wind.nc ${COMOUT}/${NET}.t${cyc}z.${meshID}.wind.nc
 
+###############################################################################
+# make .inp file for field
+
+inpfile=${DATA}/ww3_prnc_wind.inp
+
+cp ${PARMrwps}/ww3_prnc_wind.inp.tmpl ${inpfile}
+
+sed -i "s|NET|${NET}|g" ${inpfile}
+sed -i "s|CYC|${cyc}|g" ${inpfile}
+sed -i "s|MESHID|${meshID}|g" ${inpfile}
+sed -i "s|PDY|${PDY}|g" ${inpfile}
+
+cp $inpfile ${COMOUT}/
+
+###############################################################################
+# run ww3_prnc tp create field.ww3 and times.FLD files
+# TODO: copy mod_def.ww3 files to RWPS/fix directory for each mesh
+cp ${mod_def_dir}/rwps.${meshID}.mod_def.ww3 ${DATA}/mod_def.ww3
+
+cp $inpfile ${DATA}/ww3_prnc.inp
+${EXECrwps}/waveprnc
+export err=$?; err_chk
+
+cp wind.ww3 ${COMOUT}/
+cp times.WND ${COMOUT}/
+cp $inpfile ${COMOUT}/
+
 msg="JOB $job HAS COMPLETED NORMALLY."
 postmsg "$msg"
+
+
+
+
