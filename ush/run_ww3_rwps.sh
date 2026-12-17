@@ -1,5 +1,14 @@
 #!/bin/bash
 
+
+echo ' Start of run_ww3_rwps.sh at: '
+date
+
+set -x
+# Use LOUD variable to turn on/off trace.  Defaults to YES (on).
+export LOUD=${LOUD:-YES}; [[ $LOUD = yes ]] && export LOUD=YES
+[[ "$LOUD" != YES ]] && set +x
+
 export RWPSarchive=/lfs/h2/emc/couple/noscrub/keston.smith/RWPSarchive
 mkdir -p $RWPSarchive
 
@@ -69,12 +78,17 @@ fi
 
 qsub -V -l select=${Nnodes}:ncpus=128:mpiprocs=128:ompthreads=1:mem=500GB -o $COMOUT/rwps.ww3.${PDY}.${cyc}.${meshID}.out -W block=true $HOMErwps/ecf/jrwps_run_ww3.ecf
 
-archive_dirname=$RWPSarchive/rwps.$meshID.$PDY.t${cyc}z
-if [ -d "$archive_dirname" ]; then
-    old_archive=${archive_dirname}_old
-    mv $archive_dirname $old_archive
+# TODO: This is a simple stand in for formal archiving of solution.
+# Should be adressed 
+archive_run="true"
+if [[ "$archive_run" == "true" ]]; then
+    # remove large restart files except for (PDY + 1 day) 
+    ${HOMErwps}/ush/clean_up_ww3_run.sh
+    archive_dirname=$RWPSarchive/rwps.$meshID.$PDY.t${cyc}z
+    if [ -d "$archive_dirname" ]; then
+        old_archive=${archive_dirname}_old
+        mv $archive_dirname $old_archive
+    fi
+    mkdir $archive_dirname
+    cp -r $COMOUT $archive_dirname/work
 fi
-
-mkdir $archive_dirname
-cp -r $COMOUT $archive_dirname/work
-

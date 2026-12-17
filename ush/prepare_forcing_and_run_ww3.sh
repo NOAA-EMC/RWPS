@@ -83,7 +83,11 @@ while qstat "$j1" "$j2" "$j3" "$j4" 2>/dev/null | grep -qE " [RQH] "; do
     sleep 10
 done
 
+# run ww3 and output post processing to netcdf files  
 ${HOMErwps}/ush/run_ww3_rwps.sh $PDY $cyc $meshID
+
+# remove binary .ww3 files except for PDY plus 1 day for restart
+${HOMErwps}/ush/clean_up_ww3_run.sh $PDY $cyc $meshID
 
 set +x
 echo ' '
