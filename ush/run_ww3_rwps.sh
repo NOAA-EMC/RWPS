@@ -9,7 +9,7 @@ set -x
 export LOUD=${LOUD:-YES}; [[ $LOUD = yes ]] && export LOUD=YES
 [[ "$LOUD" != YES ]] && set +x
 
-export RWPSarchive=/lfs/h2/emc/couple/noscrub/keston.smith/RWPSarchive
+export RWPSarchive=/lfs/h2/emc/couple/noscrub/${USER}/RWPSarchive
 mkdir -p $RWPSarchive
 
 export PDY=${1}
