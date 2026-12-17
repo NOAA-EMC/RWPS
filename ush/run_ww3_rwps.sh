@@ -9,6 +9,7 @@ set -x
 export LOUD=${LOUD:-YES}; [[ $LOUD = yes ]] && export LOUD=YES
 [[ "$LOUD" != YES ]] && set +x
 
+# TODO: move archiving to appropriate directory
 #archive_run="true"
 archive_run="false"
 export RWPSarchive=/lfs/h2/emc/couple/noscrub/${USER}/RWPSarchive
@@ -83,6 +84,7 @@ qsub -V -l select=${Nnodes}:ncpus=128:mpiprocs=128:ompthreads=1:mem=500GB -o $CO
 # TODO: This is a simple stand in for formal archiving of solution.
 # Should be adressed 
 if [[ "$archive_run" == "true" ]]; then
+    cd ${COMOUT}
     # remove large restart files except for (PDY + 1 day) 
     ${HOMErwps}/ush/clean_up_ww3_run.sh
     archive_dirname=$RWPSarchive/rwps.$meshID.$PDY.t${cyc}z
