@@ -1,0 +1,22 @@
+#PBS -S /bin/bash
+#PBS -q dev
+#PBS -l walltime=00:59:00
+#PBS -A GLWU-DEV
+#PBS -N RWPS.PreProc.current
+#PBS -j oe
+#PBS -l select=1:ncpus=32:mem=500GB
+
+export job=${job:-$PBS_JOBNAME}
+export jobid=${jobid:-$job.$PBS_JOBID}
+
+############################################################
+# Load modules
+############################################################
+module use ${HOMErwps}/modulefiles
+module load run_ww3.${MACHINE_ID}
+module list
+
+############################################################
+# run j-job
+############################################################
+${HOMErwps}/jobs/JRWPS_PREP_CURRENT
