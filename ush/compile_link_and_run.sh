@@ -20,6 +20,8 @@ git submodule update --init --recursive
 
 cd $HOMErwps/sorc
 ./build_all.sh >& rwps.compile.log
+
+cd $HOMErwps/sorc
 ./link_workflow.sh 
 
 cd $HOMErwps/ush

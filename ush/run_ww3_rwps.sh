@@ -10,8 +10,8 @@ export LOUD=${LOUD:-YES}; [[ $LOUD = yes ]] && export LOUD=YES
 [[ "$LOUD" != YES ]] && set +x
 
 # TODO: move archiving to appropriate directory
-#archive_run="true"
-archive_run="false"
+archive_run="true"
+#archive_run="false"
 export RWPSarchive=/lfs/h2/emc/couple/noscrub/${USER}/RWPSarchive
 mkdir -p $RWPSarchive
 
@@ -61,6 +61,8 @@ export COMROOT=${OPSROOT}/com
 
 rwps_ver_minor="${rwps_ver%.*}"
 export COMOUT=${COMROOT}/rwps/$rwps_ver_minor/rwps.$PDY/$cyc/prep
+export RUNDIR=${COMROOT}/rwps/$rwps_ver_minor/rwps.$PDY/$cyc/run
+mkdir -p ${RUNDIR}
 
 # directory to troute qsub output
 OUTPUT=${COMOUT}/logs
@@ -84,7 +86,7 @@ qsub -V -l select=${Nnodes}:ncpus=128:mpiprocs=128:ompthreads=1:mem=500GB -o $CO
 # TODO: This is a simple stand in for formal archiving of solution.
 # Should be adressed 
 if [[ "$archive_run" == "true" ]]; then
-    cd ${COMOUT}
+    cd ${RUNDIR}
     # remove large restart files except for (PDY + 1 day) 
     ${HOMErwps}/ush/clean_up_ww3_run.sh
     archive_dirname=$RWPSarchive/rwps.$meshID.$PDY.t${cyc}z
@@ -93,5 +95,5 @@ if [[ "$archive_run" == "true" ]]; then
         mv $archive_dirname $old_archive
     fi
     mkdir $archive_dirname
-    cp -r $COMOUT $archive_dirname/work
+    cp -r $RUNDIR $archive_dirname/work
 fi

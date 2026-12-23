@@ -63,12 +63,14 @@ export COMROOT=${OPSROOT}/com
 
 rwps_ver_minor="${rwps_ver%.*}"
 export COMOUT=${COMROOT}/rwps/$rwps_ver_minor/rwps.$PDY/$cyc/prep
+export RUNDIR=${COMROOT}/rwps/$rwps_ver_minor/rwps.$PDY/$cyc/run
 
 # directory to troute qsub output
 OUTPUT=${COMOUT}/logs
 
 export DATAROOT=${OPSROOT}/tmp
 
+mkdir -p ${RUNDIR}
 mkdir -p ${COMOUT}
 mkdir -p ${OUTPUT}
 
