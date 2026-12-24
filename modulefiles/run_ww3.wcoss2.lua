@@ -31,11 +31,7 @@ local ufs_modules = {
   {["crtm"]        = "2.4.0"},
   {["g2"]          = "3.5.1"},
   {["g2tmpl"]      = "1.13.0"},
-<<<<<<< HEAD
   {["ip"]          = "5.4.1"},
-=======
-  {["ip"]          = "4.0.0"},
->>>>>>> upstream/develop
   {["sp"]          = "2.3.3"},
   {["w3emc"]       = "2.12.0"},
   {["gftl-shared"] = "1.6.1"},
@@ -43,18 +39,11 @@ local ufs_modules = {
   {["pnetcdf-D"]   = "1.12.2"},
   {["scotch"]      = "7.0.4"},
   {["zstd"]        = "1.5.0"},
-<<<<<<< HEAD
   {["cray-pals"]   = "1.3.2"},
   {["ve/hafs"]     ="2.1"},
   {["libjpeg"]     ="9c"},
   {["wgrib2"]      ="2.0.8"},
   {["prod_util"]   ="1.2.4"},
-=======
-  {["ve/hafs"]     ="2.1"},
-  {["libjpeg"]     ="9c"},
-  {["wgrib2"]      ="2.0.8"},
-  {["prod_util"]   ="2.0.5"},
->>>>>>> upstream/develop
 }
 
 for i = 1, #ufs_modules do
