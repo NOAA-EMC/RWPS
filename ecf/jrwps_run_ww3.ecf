@@ -1,0 +1,28 @@
+#PBS -S /bin/bash
+#PBS -q dev
+#PBS -l walltime=08:00:00
+#PBS -A GFS-DEV
+#PBS -N RWPS.run_ww3
+#PBS -o rwps.run_ww3.out
+#PBS -j oe
+#PBS -l place=excl
+#PBS -l place=vscatter:exclhost
+
+
+## Note this script does not condaint a resource specifcation line.
+## run with qsub -l select=${Nnodes}:ncpus=128:mpiprocs=128:ompthreads=1:mem=500GB
+
+export job=${job:-$PBS_JOBNAME}
+export jobid=${jobid:-$job.$PBS_JOBID}
+
+############################################################
+# Load modules
+############################################################
+module use ${HOMErwps}/modulefiles
+module load run_ww3.${MACHINE_ID}
+module list
+
+############################################################
+# run j-job
+############################################################
+${HOMErwps}/jobs/JRWPS_RUN_WW3

@@ -1,4 +1,24 @@
 IMPLEMENTATION INSTRUCTIONS ON WCOSS2
+
+=======================================================================
+
+Quick Start:
+
+To test current implementation on wcoss2 for current day and forcing 
+from forecast cycle 00 with lower rwps mesh rwps.oc_1500m_30km.msh 
+
+git clone (this archive)
+cd RWPS/ush
+./compile_link_and_run.sh
+
+This should produce a 7 day forecast based on forcing from the current 
+days forecast cycle 00.  Output of ww3 should be in directory:
+/lfs/h2/emc/ptmp/keston.smith/rwps/v1.0.0/JRWPS_PREP/com/rwps/v1.0/rwps.(current PDY date)/00/prep
+
+=======================================================================
+
+Standard test for recent forecast cycle:
+
 Go to your /lfs/h2/emc/couple/noscrub/$USER directory
  >> mkdir rwps
  >> cd rwps
@@ -8,15 +28,38 @@ Go to your /lfs/h2/emc/couple/noscrub/$USER directory
 
  >> cd sorc
  >> ./build_all.sh >& rwps.compile.log
- >> ./link_workflow.sh 
- An exec/ folder should be created in the main directory after this step
 
-UNTILL INTEGRATED INTO rwps.cron OR EQUIVALENT
-To retrieve forcing for a particular data and cycle and setup forcing for an rwps mesh:
+An exec/ folder should be created in the main directory after this step
+ >> ./link_workflow.sh 
+
+ To retrieve forcing for a particular data and cycle and setup forcing for an rwps mesh:
  >> cd ../ush
  >>  ./prepare_forcing.sh $PDY $cyc $meshID
 e.g.
  >>  ./prepare_forcing.sh 20261123 00 oc_1500m_30km
+
+ When proceesses launched by prepare_forcing.sh are finished,  
+ww3 binary forcing files for current, ice, waterlevel and wind:
+current.ww3, ice.ww3, level.ww3 and wind.ww3 should be in directory
+/lfs/h2/emc/ptmp/${USER}/rwps/v1.0.0/JRWPS_PREP/com/rwps/v1.0/rwps.20261123/00/prep
+as well as times.CUR, times.ICE, times.WLV, and times.WND.
+
+=======================================================================
+Alternativly a single script, ush/prepare_forcing_and_run_ww3.sh, can 
+be used to prepare inputs and run ww3 in a single step. 
+
+To retrieve forcing for a particular data and cycle and setup forcing and run WW3 for an rwps mesh:
+ >> cd ../ush
+ >>  ./prepare_forcing_and_run_ww3.sh $PDY $cyc $meshID
+e.g.
+ >>  ./prepare_forcing_and_run_ww3.sh 20261123 00 oc_1500m_30km
+
+ When jobs compleate, WW3 output should then be availalble at:
+ /lfs/h2/emc/ptmp/${USER}/rwps/v1.0.0/JRWPS_PREP/com/rwps/v1.0/rwps.20261123/00/run
+
+=======================================================================
+archived run test :
+
 when proceesses launched by prepare_forcing.sh are finished,  
 ww3 binary forcing files for current, ice, waterlevel and wind:
 current.ww3, ice.ww3, level.ww3 and wind.ww3 should be in directory
@@ -24,6 +67,7 @@ current.ww3, ice.ww3, level.ww3 and wind.ww3 should be in directory
 DATA=/lfs/h2/emc/ptmp/${USER}/rwps/v1.0.0/JRWPS_PREP/tmp
 
 as well as times.CUR, times.ICE, times.WLV, and times.WND.
+>>>>>>> upstream/develop
 
 #TODO: We shouldn't be copying anything to fix folder, so need to figure out what this is about
   ***VERY IMPORTANT*** DELETE any wave_rwps*.moddef.* files in the fix directory,
